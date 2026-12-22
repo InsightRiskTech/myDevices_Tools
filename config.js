@@ -65,7 +65,7 @@
       { key: 'lwl04', match: /lwl\W*04/i, model: 'LWL04', maker: 'Dragino', type: 'Leak Puck', label: 'Dragino LWL04 (leak puck)', can: ['leak', 'battery'] },
       { key: 'r311w', match: /r311w/i, model: 'R311W', maker: 'Netvox', type: 'Leak', label: 'Netvox R311W (leak)', can: ['leak', 'battery'] },
       { key: 'laiier', match: /laiier|severn/i, model: 'Laiier', maker: 'Laiier', type: 'Leak Strip', label: 'Laiier Severn (leak strip)', can: ['leak', 'battery'] },
-      { key: 'gateway', match: /gateway|kona|tektelic|tectelic|^eui-/i, model: 'Gateway', maker: 'Tectelic', type: 'Gateway', label: 'Gateway (Tectelic)', can: ['gateway'] }
+      { key: 'gateway', match: /gateway|kona|tektelic|tectelic|^eui-/i, model: 'Gateway', maker: 'Tektelic', type: 'Gateway', label: 'Gateway (Tektelic)', can: ['gateway'] }
     ],
 
     severities: ['Info', 'Warning', 'High', 'Critical'],
