@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.monday.com; base-uri 'none'; form-action 'none'">
+<title>myDevices Tools</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="shared/app.css">
+</head>
+<body class="mdt">
+<div id="mdt-app"></div>
+<div id="mdt-live" class="offscreen" role="status" aria-live="polite"></div>
+<noscript>This page needs JavaScript.</noscript>
+<script src="config.js"></script>
+<script src="shared/core.js"></script>
+<script src="shared/monday.js"></script>
+<!-- tools: one folder each -->
+<script src="tools/add-sensors/logic.js"></script>
+<script src="tools/add-sensors/ui.js"></script>
+<script src="tools/move-rename/ui.js"></script>
+<!-- /tools -->
+<script src="shared/app.js"></script>
+</body>
+</html>
