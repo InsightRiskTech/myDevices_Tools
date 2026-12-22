@@ -108,3 +108,4 @@ h2 .pill{margin-left:10px}
 @media print{.nav,.top,.subnav,.btn{display:none!important}}
 .mdt dl{margin:0}.mdt dd{margin:0 0 12px;max-width:70ch}
 .content h3{margin-top:4px}
+.mdt td{min-width:110px}.mdt td h4,.fold h4{margin:18px 0 8px}
