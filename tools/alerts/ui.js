@@ -28,7 +28,7 @@
       const todo = cmp ? items.filter(i => i.state === 'missing') : items;
       const warm = ctx.months.length && !ctx.months.some(m => ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr'].includes(m));
       const H = ['Status', 'Alert', 'Device', 'Count', 'Reading', 'Limit', 'Timing', 'Rules', 'Reason', 'Difference'];
-      const R = items.map(i => [cmp ? i.state : 'suggested', i.name, i.device.model, i.count || '', i.setup.reading, i.basic ? '' : M.limitText(i.setup), i.timing.text, i.setup.deviceRules || '', i.why.join('; '), i.detail || '']);
+      const R = items.map(i => [cmp ? i.state : 'suggested', i.name, i.device.model, i.count || '', i.setup.reading, i.basic ? 'Notify: ' + i.notify : M.limitText(i.setup), i.timing.text, i.setup.deviceRules || '', i.why.join('; '), i.detail || '']);
       M.fill(out, !region.value ? M.note('warn', 'Choose a state or region. Until then, alerts for every region are shown.') : null,
         devs.some(d => !+d.interval) ? M.note('warn', 'Enter how often each model reports at this site. Without it, the number of readings cannot be checked.') : null,
         s.noStandard.length ? M.note('bad', h('strong', {}, 'No standard alert for: '), s.noStandard.join(', ') + '.') : null,
@@ -38,7 +38,7 @@
         M.card(cmp ? 'Compared with the site' : 'Suggested alerts', cmp ? h('p', {}, ['present', 'missing', 'turned off', 'different'].map(k => M.pill(items.filter(i => i.state === k).length + ' ' + k, kind[k]))) : h('p', { class: 'muted' }, 'Import the site’s current alerts below to see what is missing.'),
           M.table([...(cmp ? ['Status'] : []), 'Alert', 'Limit', 'Timing', 'Why'], items.map(i => [...(cmp ? [[M.pill(i.state, kind[i.state]), i.detail ? h('div', { class: 'muted' }, i.detail) : null]] : []),
             [h('strong', {}, i.name), h('div', { class: 'muted' }, i.device.model + (i.count ? ' × ' + i.count : '') + ' · ' + (i.setup.reading || 'check reading')), i.rule.status !== 'approved' ? M.pill(i.rule.status, 'warn') : null],
-            [i.basic ? 'Choose with your team' : M.limitText(i.setup), i.setup.deviceRules ? h('div', { class: 'muted' }, i.setup.deviceRules) : null], [i.timing.text, i.timing.warn ? h('div', { class: 'error' }, i.timing.warn) : null], [i.why.join('; '), i.matters && region.value ? h('div', {}, M.pill('Matters most here')) : null, (i.rule.checks || []).map(x => h('div', { class: 'error' }, x))]])),
+            [i.basic ? ['Notify: ', i.notify] : M.limitText(i.setup), i.setup.deviceRules ? h('div', { class: 'muted' }, i.setup.deviceRules) : null], [i.timing.text, i.timing.warn ? h('div', { class: 'error' }, i.timing.warn) : null], [i.why.join('; '), i.matters && region.value ? h('div', {}, M.pill('Matters most here')) : null, (i.rule.checks || []).map(x => h('div', { class: 'error' }, x))]])),
           cmp && cmp.extra.length ? h('details', { class: 'fold' }, h('summary', {}, M.plural(cmp.extra.length, 'alert') + ' on the site with no matching standard'), h('div', {}, M.list(cmp.extra.map(c => c.name)))) : null,
           M.output(cmp ? 'Missing alerts, as setup steps' : 'All suggestions, as setup steps', todo.length ? ['Site: ' + (site.value || '(not set)'), type.value && 'Project type: ' + type.value, phase.value && 'Phase: ' + phase.value, sqft.value && 'Square feet: ' + sqft.value].filter(Boolean).join('\n') + '\n\n' + M.alertSteps(todo) : 'Nothing is missing.'),
           h('p'), M.csvBtn('alert-review.csv', () => [H, R])));

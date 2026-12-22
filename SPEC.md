@@ -66,7 +66,7 @@ All pasted, imported and API text is written to the page as text, never as HTML.
 
 **Milesight EM300**: FPort 85, hexadecimal, confirmed on, little-endian. Commands are packed into downlinks of 11 bytes or less, because weak-signal sensors on the slowest data rate accept only 11 bytes. Alarm reporting is labeled *not yet verified for the EM300-SLD*: Milesight documents the command in the EM300-ZLD guide.
 
-The "Standard" preset is an assumption to confirm: report every 6 hours, collect every 5 minutes, storage and retransmission on, 600 s retransmission interval, threshold 1 to 41 C, alarm reporting every 5 minutes 5 times. A second preset changes only the report interval, to 10 minutes.
+Two presets. **Standard**: report every 6 hours. **During deployment**: report every 10 minutes, then send the standard when the deployment is done. Both collect every 5 minutes, turn storage and retransmission on, use a 600 s retransmission interval, a threshold of 1 to 41 C, and alarm reporting every 5 minutes 5 times. The reporting times are confirmed; the rest of the preset is still an assumption.
 
 **Dragino LHT65N**: ported from an existing working builder. Standard: `AT+WMOD=2,60,7`, `AT+ARTEMP=4,44`, `AT+LEDALARM=1`, 5-minute transmit interval. **These downlinks have not been confirmed landing on a real sensor.** The current Dragino manual page gives hex for WMOD, TDC and LEDALARM; the hex for ARTEMP and reset came from the earlier builder and was not found in that page. Rate-of-rise alarms need the external probe.
 
@@ -86,6 +86,8 @@ Duration is stored as time and converted: **readings = desired duration / report
 Matching: monday board tags are treated as *any* match (a rule tagged with a region or a risk applies if either is true). Designer rules default to *all* (region **and** months **and** phase **and** at least one listed condition). Each rule can be switched.
 
 The code contains hazard names only. Rules come from monday after sign-in, or from a CSV. Board columns are mapped **by title** in one place, `config.js` under `board.columns`, so a revamped board needs only that edit. Blank cells and placeholder rows are listed as "needs finishing" and never treated as standards.
+
+Offline alerts: sensors are logged after 24 hours with nobody notified; gateways notify everyone on the site's alert list after 4 hours. Both are set in `config.js` under `offline`. Because silent sensors notify nobody, run Site check regularly.
 
 Regional priorities: low temperature in the northern regions; high humidity in coastal and southern regions; low humidity in the Midwest and Mountain West; high temperature everywhere, plus worker heat exhaustion risk in the Southwest. State-to-region mapping is an editable starting point. Alaska, Hawaii and Texas need a judgment call.
 

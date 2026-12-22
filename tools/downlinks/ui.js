@@ -28,7 +28,7 @@
       } catch (e) { M.fill(out, M.note('bad', e.message)); }
     };
     const preset = min => () => { Object.assign(f.report, { value: min }); f.collect.value = 5; f.retrS.value = 600; f.lo.value = 1; f.hi.value = 41; f.aMin.value = 5; f.aN.value = 5; f.storage.input.checked = f.retr.input.checked = true; Object.values(on).forEach(x => { x.input.checked = true; }); update(); };
-    const form = M.card('Settings', h('div', { class: 'row' }, M.button('Standard, every 6 hours', preset(360)), M.button('Standard, every 10 minutes', preset(10))), h('p', { class: 'muted' }, 'More frequent reports use more battery.'),
+    const form = M.card('Settings', h('div', { class: 'row' }, M.button('Standard, every 6 hours', preset(360)), M.button('During deployment, every 10 minutes', preset(10))), h('p', { class: 'muted' }, 'Use 10 minutes while deploying, so you see sensors check in quickly. Send the 6-hour standard when the deployment is done: frequent reports use more battery.'),
       on.report, M.field('Report every (minutes)', f.report), on.collect, M.field('Collect every (minutes)', f.collect),
       on.store, h('div', { class: 'row' }, f.storage, f.retr), M.field('Retransmission interval (seconds)', f.retrS),
       on.thr, h('div', { class: 'grid' }, M.field('Alarm below (°C)', f.lo), M.field('Alarm above (°C)', f.hi)), on.alarm, h('div', { class: 'grid' }, M.field('Every (minutes)', f.aMin), M.field('How many times', f.aN)));

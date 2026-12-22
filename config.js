@@ -101,6 +101,12 @@
       'heat-stress': ['Southwest Desert']
     },
 
+    /* Offline alerts: how long to wait, and who hears about it. */
+    offline: {
+      sensor: { hours: 24, notify: 'Nobody. Log only' },
+      gateway: { hours: 4, notify: 'Everyone on the site’s alert list' }
+    },
+
     permissions: ['Admin', 'Owner', 'Can Edit', 'Can View', 'Alert Only'],
 
     groups: [

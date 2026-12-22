@@ -82,6 +82,7 @@ const ctx = { region: 'Midwest', conditions: [], months: [], phase: '', devices:
 test('rule matching and suggestions', () => {
   const rules = M.boardToRules(board).rules, s = M.suggestAlerts(rules, ctx), names = s.items.map(i => i.name).join('|');
   assert.match(names, /Leak, spot/); assert.match(names, /Low Temperature, spot/); assert.doesNotMatch(names, /Humidity/); assert.match(names, /Sensor offline, EM300-SLD/); assert.match(names, /Sensor offline, R311W/);
+  const so = s.items.find(i => i.hazard === 'sensor-offline'); assert.match(so.timing.text, /24 hours/); assert.match(so.notify, /Log only/); const go = M.suggestAlerts([], { ...ctx, devices: [{ key: 'gateway' }] }).items[0]; assert.match(M.alertSteps([go]), /4 hours[\s\S]*Notify: Everyone/);
   eq(s.noStandard, ['Netvox R311W (leak)']); assert(s.gaps.some(g => /low humidity/i.test(g))); assert(s.gaps.some(g => /gateway/i.test(g)));
   assert.doesNotMatch(M.suggestAlerts(rules, { ...ctx, region: 'Great Plains' }).items.map(i => i.name).join(), /Low Temp/);
   assert.match(M.suggestAlerts(rules, { ...ctx, region: 'Great Plains', conditions: ['Freeze Risk'] }).items.map(i => i.name).join(), /Low Temp/);

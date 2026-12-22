@@ -111,8 +111,8 @@
         got.add(rule.hazard);
         items.push({ device: d, count: dev.count, rule, setup, hazard: rule.hazard, name: rule.name, why: m.why, matters: M.regionMatters(rule.hazard, ctx.region), timing: M.timing(rule, setup, dev.interval), interval: dev.interval });
       }
-      const off = d.key === 'gateway' ? 'gateway-offline' : 'sensor-offline';
-      if (!got.has(off)) items.push({ device: d, count: dev.count, basic: true, hazard: off, name: M.hazard(off).name + ', ' + d.model, rule: { name: '', status: 'no standard' }, setup: { reading: 'Offline', above: null, below: null, unit: '' }, why: ['Always needed: a silent device cannot warn anyone'], matters: true, timing: { text: 'choose with your team', warn: '' } });
+      const off = d.key === 'gateway' ? 'gateway-offline' : 'sensor-offline', o = C().offline[d.key === 'gateway' ? 'gateway' : 'sensor'];
+      if (!got.has(off)) items.push({ device: d, count: dev.count, basic: true, hazard: off, name: M.hazard(off).name + ', ' + d.model, rule: { name: '', status: 'no standard' }, setup: { reading: 'Offline', above: null, below: null, unit: '' }, why: ['Always needed: a silent device cannot warn anyone'], matters: true, notify: o.notify, timing: { text: 'after ' + M.timeText(o.hours * 60) + ' without a reading', warn: '' } });
     }
     for (const hz of C().hazards.filter(x => M.regionMatters(x.id, ctx.region))) {
       const able = ctx.devices.map(x => C().devices.find(d => d.key === x.key)).filter(d => d && can(d, hz));
@@ -156,7 +156,7 @@
     });
     return { results, extra: now.filter((c, j) => !used.has(j)) };
   };
-  M.alertSteps = items => items.map((i, n) => [(n + 1) + '. ' + i.name, '   Device: ' + i.device.label + (i.count ? ' (' + i.count + ')' : ''), '   Reading: ' + (i.setup.reading || '(check)') + ', ' + (i.basic ? 'time without a reading: choose with your team' : M.limitText(i.setup)), i.basic ? '' : '   Timing: ' + i.timing.text, i.setup.deviceRules ? '   Rules: ' + i.setup.deviceRules.replace(/\s*\n\s*/g, ' ') : '', i.setup.trigger ? '   Trigger: ' + i.setup.trigger.replace(/\s*\n\s*/g, ' ') : '', i.setup.scope ? '   Type: ' + i.setup.scope : '', '   Why: ' + i.why.join('; ')].filter(Boolean).join('\n')).join('\n\n');
+  M.alertSteps = items => items.map((i, n) => [(n + 1) + '. ' + i.name, '   Device: ' + i.device.label + (i.count ? ' (' + i.count + ')' : ''), '   Reading: ' + (i.setup.reading || '(check)') + (i.basic ? '' : ', ' + M.limitText(i.setup)), '   Timing: ' + i.timing.text, i.notify ? '   Notify: ' + i.notify : '', i.setup.deviceRules ? '   Rules: ' + i.setup.deviceRules.replace(/\s*\n\s*/g, ' ') : '', i.setup.trigger ? '   Trigger: ' + i.setup.trigger.replace(/\s*\n\s*/g, ' ') : '', i.setup.scope ? '   Type: ' + i.setup.scope : '', '   Why: ' + i.why.join('; ')].filter(Boolean).join('\n')).join('\n\n');
 
   /* ---------- designer CSV ---------- */
   M.ruleColumns = [['id', 'Rule ID'], ['name', 'Rule name'], ['hazard', 'Hazard'], ['damages', 'Damages'], ['regions', 'Regions'], ['months', 'Months'], ['phases', 'Phases'], ['conditions', 'Site conditions'], ['match', 'Match'], ['severity', 'Severity'], ['notify', 'Notify'], ['action', 'Action'], ['urgency', 'Urgency'],
