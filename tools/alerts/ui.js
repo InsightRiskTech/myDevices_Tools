@@ -40,7 +40,7 @@
             [h('strong', {}, i.name), h('div', { class: 'muted' }, i.device.model + (i.count ? ' × ' + i.count : '') + ' · ' + (i.setup.reading || 'check reading')), i.rule.status !== 'approved' ? M.pill(i.rule.status, 'warn') : null],
             [i.basic ? 'Choose with your team' : M.limitText(i.setup), i.setup.deviceRules ? h('div', { class: 'muted' }, i.setup.deviceRules) : null], [i.timing.text, i.timing.warn ? h('div', { class: 'error' }, i.timing.warn) : null], [i.why.join('; '), i.matters && region.value ? h('div', {}, M.pill('Matters most here')) : null, (i.rule.checks || []).map(x => h('div', { class: 'error' }, x))]])),
           cmp && cmp.extra.length ? h('details', { class: 'fold' }, h('summary', {}, M.plural(cmp.extra.length, 'alert') + ' on the site with no matching standard'), h('div', {}, M.list(cmp.extra.map(c => c.name)))) : null,
-          M.output(cmp ? 'Missing alerts, as setup steps' : 'All suggestions, as setup steps', todo.length ? 'Site: ' + (site.value || '(not set)') + '\n\n' + M.alertSteps(todo) : 'Nothing is missing.'),
+          M.output(cmp ? 'Missing alerts, as setup steps' : 'All suggestions, as setup steps', todo.length ? ['Site: ' + (site.value || '(not set)'), type.value && 'Project type: ' + type.value, phase.value && 'Phase: ' + phase.value, sqft.value && 'Square feet: ' + sqft.value].filter(Boolean).join('\n') + '\n\n' + M.alertSteps(todo) : 'Nothing is missing.'),
           h('p'), M.csvBtn('alert-review.csv', () => [H, R])));
     }
     [state, region, type, phase].forEach(e => e.addEventListener('change', update)); [start, end, floors, sqft, site].forEach(e => e.addEventListener('input', update));

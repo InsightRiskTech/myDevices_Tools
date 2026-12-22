@@ -106,3 +106,5 @@ h2 .pill{margin-left:10px}
 .lost{color:var(--bad)!important;font-weight:600}.kept{color:var(--ok)!important;font-weight:600}.chg{color:var(--acc)!important;font-weight:600}
 @media(prefers-reduced-motion:no-preference){.btn,.cell{transition:border-color .15s}}
 @media print{.nav,.top,.subnav,.btn{display:none!important}}
+.mdt dl{margin:0}.mdt dd{margin:0 0 12px;max-width:70ch}
+.content h3{margin-top:4px}
